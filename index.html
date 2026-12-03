@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07131b">
+  <title>The Case of the Melted Mountain</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="hero">
+    <div class="hero__scene" aria-hidden="true"><div class="freezer"></div><div class="puddle"></div></div>
+    <div class="hero__shade"></div>
+    <div class="hero__content">
+      <p class="eyebrow">FRESHMART INCIDENT FILE • FM-0700</p>
+      <h1>The Case of the<br><span>Melted Mountain</span></h1>
+      <p>Five tonnes of frozen food. Four suspects. One impossible temperature.</p>
+      <button class="primary" id="startBtn">Open the case</button>
+    </div>
+  </header>
+
+  <nav class="case-nav" aria-label="Case sections">
+    <button data-section="briefing" class="active">Briefing</button>
+    <button data-section="suspects">Suspects</button>
+    <button data-section="evidence">Evidence</button>
+    <button data-section="deduction">Deduction</button>
+  </nav>
+
+  <main>
+    <section id="briefing" class="panel active" tabindex="-1">
+      <div class="section-title"><span>01</span><div><p>Tuesday • 7:00 AM</p><h2>Scene briefing</h2></div></div>
+      <div class="brief-grid">
+        <article class="scene-card photo freezer-photo"><div class="scene-label">AISLE 4 • 07:04</div></article>
+        <article class="report">
+          <h3>A wall of warm, sour air</h3>
+          <p>The manager of FreshMart unlocks the doors and finds the frozen-food section fogged over. Melted ice cream pools across Aisle 4.</p>
+          <div class="temperature"><span>Freezer reading</span><strong>+50°C</strong><small>Normal setting: −18°C</small></div>
+          <p>Someone altered the smart cooling system overnight. Your task is to determine who, how and why.</p>
+          <button class="primary next" data-next="suspects">Interview suspects</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="suspects" class="panel" tabindex="-1">
+      <div class="section-title"><span>02</span><div><p>Four statements</p><h2>Suspect interviews</h2></div></div>
+      <div id="suspectGrid" class="suspect-grid"></div>
+      <div class="tip">Select every suspect to add their statement to your case notes.</div>
+      <button class="primary next" data-next="evidence">Examine evidence</button>
+    </section>
+
+    <section id="evidence" class="panel" tabindex="-1">
+      <div class="section-title"><span>03</span><div><p>Physical + digital</p><h2>Evidence board</h2></div></div>
+      <div id="evidenceGrid" class="evidence-grid"></div>
+      <aside class="timeline">
+        <h3>Build the timeline</h3>
+        <div class="timeline-track">
+          <div><b>11:00 PM</b><span>Store locked</span></div><div><b>1:00 AM</b><span>Maya returns</span></div><div class="critical"><b>1:45 AM</b><span>Temperature changed</span></div><div><b>3:00 AM</b><span>Puddles observed</span></div><div><b>7:00 AM</b><span>Disaster found</span></div>
+        </div>
+      </aside>
+      <button class="primary next" data-next="deduction">Make your deduction</button>
+    </section>
+
+    <section id="deduction" class="panel" tabindex="-1">
+      <div class="section-title"><span>04</span><div><p>Final decision</p><h2>Name the culprit</h2></div></div>
+      <div class="deduction-box">
+        <p>Who had the opportunity, network location and evidence linking them to the 1:45 AM command?</p>
+        <div id="accuseGrid" class="accuse-grid"></div>
+        <label for="reason">Your reasoning</label>
+        <textarea id="reason" rows="4" placeholder="Explain how the evidence supports your accusation..."></textarea>
+        <button id="submitAccusation" class="primary" disabled>Submit accusation</button>
+        <div id="verdict" class="verdict" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="modal">
+    <button class="close" aria-label="Close">×</button>
+    <div id="modalVisual" class="modal-visual"></div>
+    <p id="modalKicker" class="eyebrow"></p><h2 id="modalTitle"></h2><div id="modalBody"></div>
+  </dialog>
+
+  <footer>FreshMart Investigation Simulation • All clues are contained in this case file.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
